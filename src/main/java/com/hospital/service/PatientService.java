@@ -23,7 +23,6 @@ public class PatientService {
     private final Map<Integer, Patient> patientCache;
     private final Map<String, List<Patient>> lastNameCache;
 
-
     // Load cache if empty
     private void loadCacheEmpty() {
         if (patientCache.isEmpty()) {
@@ -63,7 +62,8 @@ public class PatientService {
         boolean success = patientRepo.deleteById(id);
         if (success) {
             Patient removed = patientCache.remove(id);
-            if (removed != null) rebuildLastNameCache();
+            if (removed != null)
+                rebuildLastNameCache();
         }
         return success;
     }
@@ -76,7 +76,8 @@ public class PatientService {
     }
 
     public Patient getPatientById(int id) throws SQLException {
-        if (patientCache.containsKey(id)) return patientCache.get(id);
+        if (patientCache.containsKey(id))
+            return patientCache.get(id);
 
         Patient patient = patientRepo.getPatient(id);
         if (patient != null) {
@@ -93,7 +94,8 @@ public class PatientService {
 
     public List<Patient> searchByLastName(String lastName) {
         loadCacheEmpty();
-        if (lastName == null || lastName.isEmpty()) return new ArrayList<>(patientCache.values());
+        if (lastName == null || lastName.isEmpty())
+            return new ArrayList<>(patientCache.values());
 
         String key = lastName.toLowerCase();
         // Exact match from cache
@@ -109,13 +111,11 @@ public class PatientService {
         return results;
     }
 
-
     public List<Patient> sortByLastName() {
         loadCacheEmpty();
         return patientCache.values().stream()
                 .sorted(Comparator.comparing(Patient::getLastName))
                 .collect(Collectors.toList());
     }
-
 
 }

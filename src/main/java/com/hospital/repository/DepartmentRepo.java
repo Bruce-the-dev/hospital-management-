@@ -9,12 +9,14 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
+import org.springframework.stereotype.Repository;
 
 import com.hospital.model.Department;
 
 import lombok.AllArgsConstructor;
 
 @AllArgsConstructor
+@Repository
 public class DepartmentRepo {
 
     private final JdbcTemplate jdbcTemplate;
