@@ -2,7 +2,7 @@ package com.hospital.repository;
 
 import com.hospital.model.Patient;
 
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 
 import java.sql.*;
 import java.util.List;
@@ -15,16 +15,16 @@ import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
 
 @Repository
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class PatientRepo {
-    private JdbcTemplate jdbcTemplate;
+    private final JdbcTemplate jdbcTemplate;
 
  public boolean addPatient(Patient patient) {
      KeyHolder keyHolder = new GeneratedKeyHolder();
    
     String sql = "Insert into Patient(first_name, last_name, gender, date_of_birth, phone, email)" + "Values(?,?,?,?,?,?)";
     int rowsAffected = jdbcTemplate.update(connection -> {
-            PreparedStatement ps = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
+            PreparedStatement ps = connection.prepareStatement(sql, new String[]{"patient_id"});
             ps.setString(1, patient.getFirstName());
             ps.setString(2, patient.getLastName());
             ps.setString(3, String.valueOf(patient.getGender()));
@@ -45,7 +45,7 @@ public class PatientRepo {
     }
 
 
-    public Patient getPatient(int patientId) throws SQLException {
+    public Patient getPatient(int patientId) {
         String sql = "SELECT * FROM Patient WHERE patient_id = ?";
        try {
         return jdbcTemplate.queryForObject(sql, ROW_MAPPER,patientId);

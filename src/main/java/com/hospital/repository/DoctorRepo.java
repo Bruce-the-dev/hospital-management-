@@ -11,11 +11,11 @@ import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
 import com.hospital.model.Doctor;
 
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 
 
 
-@AllArgsConstructor
+@RequiredArgsConstructor
 @Repository
 public class DoctorRepo {
     private final JdbcTemplate jdbcTemplate;
