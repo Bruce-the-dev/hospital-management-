@@ -1,0 +1,27 @@
+type Patient {
+  id: ID!
+  firstName: String!
+  lastName: String!
+  email: String
+  phone: String
+  dateOfBirth: String
+  gender: String
+}
+type Query {
+  patientById(id: ID!): Patient
+  patients: [Patient!]!
+  searchPatientsByLastName(lastName: String!): [Patient!]!
+}
+input PatientInput {
+  firstName: String!
+  lastName: String!
+  email: String
+  phone: String
+  dateOfBirth: String
+}
+
+type Mutation {
+  createPatient(input: PatientInput!): Patient!
+  deletePatient(id: ID!): Boolean!
+}
+
