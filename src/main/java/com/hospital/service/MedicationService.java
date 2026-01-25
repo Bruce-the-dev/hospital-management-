@@ -8,9 +8,9 @@ import org.springframework.stereotype.Service;
 import com.hospital.model.Medication;
 import com.hospital.repository.MedicationRepo;
 
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 
-@AllArgsConstructor
+@RequiredArgsConstructor
 @Service
 public class MedicationService {
 

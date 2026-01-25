@@ -5,7 +5,8 @@ import com.hospital.model.Status;
 import com.hospital.model.dto.AppointmentReport;
 import com.hospital.model.dto.FullAppointmentReport;
 
-import lombok.AllArgsConstructor;
+
+import lombok.RequiredArgsConstructor;
 
 import java.sql.*;
 import java.util.List;
@@ -17,7 +18,7 @@ import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
 
 @Repository
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class AppointmentRepo {
 
     private final JdbcTemplate jdbcTemplate;

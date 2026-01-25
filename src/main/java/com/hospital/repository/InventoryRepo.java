@@ -10,9 +10,9 @@ import org.springframework.stereotype.Repository;
 import com.hospital.model.Inventory;
 import com.hospital.model.dto.InventoryView;
 
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 
-@AllArgsConstructor
+@RequiredArgsConstructor
 @Repository
 public class InventoryRepo {
     private final JdbcTemplate jdbcTemplate;

@@ -10,9 +10,9 @@ import com.hospital.model.Medication;
 import com.hospital.model.dto.InventoryView;
 import com.hospital.repository.InventoryRepo;
 
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 
-@AllArgsConstructor
+@RequiredArgsConstructor
 @Service
 public class InventoryService {
 

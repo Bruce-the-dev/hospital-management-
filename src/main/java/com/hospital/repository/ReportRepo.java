@@ -8,10 +8,10 @@ import org.springframework.stereotype.Repository;
 import com.hospital.model.dto.MedicationUsageDTO;
 import com.hospital.model.dto.PatientPrescriptionDTO;
 
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 
 @Repository
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class ReportRepo {
 
     private final JdbcTemplate jdbcTemplate;

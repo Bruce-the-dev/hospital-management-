@@ -11,10 +11,10 @@ import org.springframework.stereotype.Repository;
 import com.hospital.model.Prescription;
 import com.hospital.model.dto.PrescriptionReportDTO;
 
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 
 @Repository
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class PrescriptionRepo {
 
     private final JdbcTemplate jdbcTemplate;
