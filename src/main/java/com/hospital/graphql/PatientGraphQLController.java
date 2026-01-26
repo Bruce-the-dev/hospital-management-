@@ -43,4 +43,9 @@ public class PatientGraphQLController {
     public int deletePatient(@Argument int id) {
         return patientService.deletePatient(id);
     }
+    @MutationMapping
+    public PatientOutput updatePatient(@Argument int id, @Argument PatientInput input) {
+        return patientService.updatePatient(id, input);
+    }
+
 }

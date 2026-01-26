@@ -82,13 +82,13 @@ public class PatientController {
     @PutMapping("update/{id}")
     public ResponseEntity<Map<String, Object>> updatePatient(@PathVariable int id,
             @Valid @RequestBody PatientInput input) {
-        int success = patientService.updatePatient(id, input);
-        if (success == 0) {
+        PatientOutput success = patientService.updatePatient(id, input);
+        if (success == null) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
         Map<String, Object> response = new HashMap<>();
         response.put("id", id);
-        response.put("firstName", input.getFirstName());
+        response.put("firstName", success.getFirstName());
         return ResponseEntity.ok(response);
     }
 

@@ -15,13 +15,15 @@ type Query {
 input PatientInput {
   firstName: String!
   lastName: String!
-  email: String
-  phone: String
-  dateOfBirth: String
+  email: String!
+  phone: String!
+  dateOfBirth: String!
+  gender: String!
 }
 
 type Mutation {
   createPatient(input: PatientInput!): Patient!
   deletePatient(id: ID!): Boolean!
+  updatePatient(id: ID!, input: PatientInput!): Patient!
 }
 

@@ -1,35 +1,55 @@
 ---
 
-#  Hospital Management System
+# Hospital Management System
 
 ## Overview
-The Hospital Management System (HMS) is a web-based application designed to efficiently manage hospital operations, including patients, doctors, appointments, prescriptions, inventory, and reporting. It is built on a PostgreSQL relational database and implemented as a Spring Boot application, featuring RESTful and GraphQL APIs, validation, exception handling, performance optimization, and OpenAPI documentation.
+The **Hospital Management System (HMS)** manages hospital operations such as patients, doctors, appointments, prescriptions, and medications.  
+It builds on a relational database from earlier labs and evolves into a **Spring Boot 3.x backend** using **Spring JDBC**, exposing both **RESTful** and **GraphQL APIs**. The project demonstrates layered architecture, validation, exception handling, AOP, environment-based configuration, and API documentation.
 
 ---
 
-1.
-2.
-3.
-4.
-5.
-6.
-7.I used Aspect-Oriented Programming (AOP)to handle cross-cutting concerns such as logging and performance monitoring. A centralized aspect class (called Service monitor Aspect) was implemented using @Before, @After, and @Around advices to intercept critical service-layer methods. This ensures consistent logging of method execution flow and accurate measurement of execution time without polluting business logic. Although @Around isn't advised to be used with before and After 
-@Around already wraps @before + @after, since:
-
-Using all three means:
-
-extra logs
-
-slightly more overhead
-
-more noise.
- Often you choose either:
-
-@Around only
-or
-
-@Before + @After
+##  Tech Stack
+- **Language:** Java 21  
+- **Framework:** Spring Boot 3.x  
+- **Database:** PostgreSQL  
+- **Persistence:** Spring JDBC (`JdbcTemplate`)  
+- **APIs:** REST & GraphQL  
+- **Validation:** Jakarta Bean Validation  
+- **Docs:** Springdoc OpenAPI (Swagger UI)  
+- **Build Tool:** Maven  
 
 ---
-##  Author
-Bruce Mutsinzi
+
+## Architecture
+Layered design ensures separation of concerns:
+
+```
+Controller → Service → Repository → Database
+```
+- **DTOs** separate input validation from API responses.  
+- **AOP** handles logging and performance monitoring centrally.  
+
+---
+
+## Profiles
+Supports multiple environments via Spring Profiles:
+- `dev` – local development  
+- `test` – testing  
+- `prod` – production  
+
+Each profile uses its own `application-*.properties`.
+
+---
+
+##  API Features
+- **REST:** CRUD, search, sort, validation, error handling.  
+- **GraphQL:** Queries & mutations with flexible data fetching.  
+- **Swagger UI:** Auto-generated documentation for easy testing.  
+
+---
+
+## Author
+**Bruce Mutsinzi**
+
+---
+

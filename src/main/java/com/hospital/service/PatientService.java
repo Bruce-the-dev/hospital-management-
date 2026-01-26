@@ -24,7 +24,8 @@ public class PatientService {
     private final PatientRepo patientRepo;
 
     public PatientOutput addPatient(PatientInput input) {
-        Patient p = mapToModel(input);
+        Patient p = new Patient();
+        mapToModel(input,p);
         System.out.println("Before insert: " + p);
         System.out.println("firstName bytes: " + Arrays.toString(p.getFirstName().getBytes(StandardCharsets.UTF_8)));
         System.out.println("lastName bytes: " + Arrays.toString(p.getLastName().getBytes(StandardCharsets.UTF_8)));
@@ -37,14 +38,18 @@ public class PatientService {
         return mapToResponse(p);
     }
 
-    public int updatePatient(int id, PatientInput input) {
-        Patient patient = new Patient();
-        patient.setPatientId(id);
+    public PatientOutput updatePatient(int id, PatientInput input) {
+  Patient patient = patientRepo.getPatient(id);
+if (patient == null) {
+    throw new PatientNotFoundException("Patient not found with id " + id);
+}
+mapToModel(input,patient);
+
         boolean success = patientRepo.updatePatient(patient);
         if (!success) {
             throw new PatientNotFoundException("Patient not found with id " + id);
         }
-        return id;
+        return mapToResponse(patient);
     }
 
     public int deletePatient(int id) {
@@ -86,14 +91,13 @@ public class PatientService {
                 .collect(Collectors.toList());
     }
 
-    private Patient mapToModel(PatientInput dto) {
-        Patient patient = new Patient();
-        patient.setFirstName(dto.getFirstName());
-        patient.setLastName(dto.getLastName());
-        patient.setEmail(dto.getEmail());
-        patient.setPhone(dto.getPhone());
-        patient.setDateOfBirth(dto.getDateOfBirth());
-        patient.setGender(dto.getGender());
+    private Patient mapToModel(PatientInput dto,Patient patient) {
+     if (dto.getFirstName() != null) patient.setFirstName(dto.getFirstName());
+    if (dto.getLastName() != null) patient.setLastName(dto.getLastName());
+    if (dto.getEmail() != null) patient.setEmail(dto.getEmail());
+    if (dto.getPhone() != null) patient.setPhone(dto.getPhone());
+    if (dto.getDateOfBirth() != null) patient.setDateOfBirth(dto.getDateOfBirth());
+    if (dto.getGender() != ' ') patient.setGender(dto.getGender());
         return patient;
     }
 
