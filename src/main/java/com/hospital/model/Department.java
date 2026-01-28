@@ -9,7 +9,7 @@ import lombok.NoArgsConstructor;
 @Data
 public class Department {
     
-    private int departmentId;
+    private Integer departmentId;
     private String name;
     private String location;
 

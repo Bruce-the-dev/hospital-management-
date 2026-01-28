@@ -1,4 +1,4 @@
-package com.hospital.graphql;
+package com.hospital.graphql.controllers;
 
 import java.util.List;
 

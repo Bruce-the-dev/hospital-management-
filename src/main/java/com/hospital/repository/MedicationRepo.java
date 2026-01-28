@@ -1,7 +1,6 @@
 package com.hospital.repository;
 
 import java.sql.PreparedStatement;
-import java.sql.Statement;
 
 import java.util.List;
 
@@ -20,21 +19,27 @@ public class MedicationRepo {
 
     private final JdbcTemplate jdbcTemplate;
 
-    public int addMedication(Medication medication) {
+    public Medication addMedication(Medication medication) {
         String sql = "INSERT INTO medication (name, description) VALUES (?, ?)";
 
         KeyHolder keyHolder = new GeneratedKeyHolder();
 
-        jdbcTemplate.update(connection -> {
+       int rowsAffected= jdbcTemplate.update(connection -> {
             PreparedStatement ps = connection.prepareStatement(
                     sql,
-                    Statement.RETURN_GENERATED_KEYS);
+                    new String[] {"medication_id"});
             ps.setString(1, medication.getName());
             ps.setString(2, medication.getDescription());
             return ps;
         }, keyHolder);
-
-        return keyHolder.getKey().intValue();
+        if (rowsAffected > 0) {
+            Number key = keyHolder.getKey();
+            if (key != null) {
+                medication.setMedicationId(key.intValue()); // update Patient object with DB ID
+        return medication;
+            }
+    }
+        return  null;
     }
 
     public List<Medication> getAllMedications() {

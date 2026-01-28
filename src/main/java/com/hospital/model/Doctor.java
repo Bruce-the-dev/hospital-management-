@@ -9,7 +9,7 @@ import lombok.NoArgsConstructor;
 @Data
 public class Doctor {
 
-private int doctorId;
+private Integer doctorId;
     private String firstName;
     private String lastName;
     private String specialization;

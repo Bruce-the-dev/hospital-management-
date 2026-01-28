@@ -7,7 +7,7 @@ type Patient {
   dateOfBirth: String
   gender: String
 }
-type Query {
+ type Query {
   patientById(id: ID!): Patient
   patients: [Patient!]!
   searchPatientsByLastName(lastName: String!): [Patient!]!

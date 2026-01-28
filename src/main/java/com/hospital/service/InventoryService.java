@@ -3,6 +3,7 @@ package com.hospital.service;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import com.hospital.exception.ResourceNotFoundException;
 import org.springframework.stereotype.Service;
 
 import com.hospital.model.Inventory;
@@ -21,15 +22,18 @@ public class InventoryService {
     private static final int Low_stock = 10;
 
     // Update stock
-    public void updateStock(int medicationId, int quantity) {
-        // Inventory inv = new Inventory(medicationId, quantity, LocalDateTime.now());
-        inventoryDAO.updateStock(medicationId, quantity);
+    public Inventory updateStock(int medicationId, int quantity) {
+        Inventory inv = inventoryDAO.updateStock(medicationId, quantity);
+        if (inv ==null){
+            throw new ResourceNotFoundException("No such Inventory found ");
+        }
+        return inv;
     }
 
     // Add stock
-    public void addStock(int medicationId, int quantity) {
+    public int addStock(int medicationId, int quantity) {
         Inventory inv = new Inventory(medicationId, quantity, LocalDateTime.now());
-        inventoryDAO.addInventory(inv);
+        return inventoryDAO.addInventory(inv);
     }
 
     // Check if enough stock exists
@@ -54,7 +58,14 @@ public class InventoryService {
     }
 
     public List<InventoryView> getInventoryView() {
-        return inventoryDAO.getInventoryWithMedication();
+        List<InventoryView> inventory =
+                inventoryDAO.getInventoryWithMedication();
+
+        if (inventory == null || inventory.isEmpty()) {
+            throw new ResourceNotFoundException("Inventory not found");
+        }
+
+        return inventory;
     }
 
     public List<InventoryView> getLowStockItems() {

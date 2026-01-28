@@ -1,4 +1,4 @@
-package com.hospital.graphql;
+package com.hospital.graphql.Exceptions;
 
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.graphql.execution.DataFetcherExceptionResolverAdapter;

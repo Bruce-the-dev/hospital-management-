@@ -1,4 +1,4 @@
-package com.hospital.graphql;
+package com.hospital.graphql.controllers;
 
 
 import com.hospital.model.Doctor;

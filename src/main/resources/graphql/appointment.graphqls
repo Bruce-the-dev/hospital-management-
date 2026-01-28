@@ -7,7 +7,7 @@ type Appointment {
 type AppointmentReport {
     appointmentId: Int!
     appointmentDate: String!
-    name: String!
+    relatedPersonName: String!
 }
 
 type FullAppointmentReport {
@@ -19,12 +19,12 @@ type FullAppointmentReport {
 }
 
 enum Status {
-    SCHEDULED
+    PENDING
     COMPLETED
     CANCELLED
 }
 
-type Query {
+extend type Query {
     appointmentById(id: Int!): Appointment
     allAppointments: [Appointment!]!
 
@@ -37,7 +37,7 @@ type Query {
     appointmentsByStatus(status: Status!): [Appointment!]!
 }
 
-type Mutation {
+extend type Mutation {
     addAppointment(
         appointmentDate: String!
         status: Status!

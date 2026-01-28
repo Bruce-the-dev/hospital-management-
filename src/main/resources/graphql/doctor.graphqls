@@ -1,0 +1,25 @@
+type Doctor {
+    doctorId: ID!
+    firstName: String!
+    lastName: String!
+    departmentId: Int!
+    specialization: String!
+
+}
+
+input DoctorType {
+    firstName: String!
+    lastName: String!
+    departmentId: Int!
+    specialization: String!
+}
+extend type Query {
+    allDoctors: [Doctor!]!
+    DoctorsById(id: ID!): Doctor!
+}
+
+extend type Mutation {
+    createDoctor(doc: DoctorType!): Medication
+    updateDoctor(id: ID!, doc: DoctorType): Medication
+    deleteDoctor(id: ID!): Boolean!
+}

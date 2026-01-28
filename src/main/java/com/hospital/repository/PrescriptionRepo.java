@@ -2,7 +2,9 @@ package com.hospital.repository;
 
 import java.sql.*;
 import java.util.List;
+import java.util.Objects;
 
+import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
@@ -20,7 +22,7 @@ public class PrescriptionRepo {
     private final JdbcTemplate jdbcTemplate;
     KeyHolder keyHolder = new GeneratedKeyHolder();
 
-    public boolean addPrescription(Prescription p) {
+    public Prescription addPrescription(Prescription p) {
         String sql = "INSERT INTO Prescription(appointment_id, issued_date, notes) VALUES (?, ?, ?)";
 
         int rowsAffected = jdbcTemplate.update(connection -> {
@@ -33,16 +35,16 @@ public class PrescriptionRepo {
             return ps;
         }, keyHolder);
         if (rowsAffected > 0) {
-            p.setPrescriptionId(keyHolder.getKey().intValue());
-            return true;
+            p.setPrescriptionId(Objects.requireNonNull(keyHolder.getKey()).intValue());
+            return p;
         }
-        return false;
+        return null;
     }
 
     public Prescription getByAppointmentId(int appointmentId) {
         String sql = "SELECT prescription_id, appointment_id, issued_date, notes FROM prescription WHERE appointment_id = ?";
 
-        return jdbcTemplate.queryForObject(sql, (rs, rowNum) -> {
+    try{    return jdbcTemplate.queryForObject(sql, (rs, rowNum) -> {
             Prescription prescription = new Prescription();
             prescription.setPrescriptionId(rs.getInt("prescription_id"));
             prescription.setAppointmentId(rs.getInt("appointment_id"));
@@ -50,6 +52,9 @@ public class PrescriptionRepo {
             prescription.setNotes(rs.getString("notes"));
             return prescription;
         }, appointmentId);
+    } catch (EmptyResultDataAccessException e) {
+        return null; // Return null if no result is found
+    }
     }
 
     // Get all prescription reports (joins with patient, doctor, medications)
@@ -165,4 +170,21 @@ public class PrescriptionRepo {
     }, doctorId);
 
     }
-}
+
+    public void deletePrescription(int prescriptionId) {
+        String sql = "DELETE FROM prescription WHERE prescription_id = ?";
+        jdbcTemplate.update(sql, prescriptionId);
+
+    }
+    // Update prescription details (e.g., issuedDate or appointmentId)
+    public int updatePrescription(Prescription prescription) {
+        String sql = "UPDATE prescription SET appointment_id = ?, issued_date = ? WHERE prescription_id=?";
+        return jdbcTemplate.update(
+                sql,
+                prescription.getAppointmentId(),
+                java.sql.Date.valueOf(prescription.getIssuedDate()),
+                prescription.getPrescriptionId());
+    }
+
+    }
+

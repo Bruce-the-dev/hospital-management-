@@ -1,7 +1,6 @@
 package com.hospital.repository;
 
 import java.sql.PreparedStatement;
-import java.sql.Statement;
 import java.util.List;
 
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -26,7 +25,7 @@ public class DoctorRepo {
         KeyHolder keyHolder = new GeneratedKeyHolder();
 
         int rowsAffected = jdbcTemplate.update(connection -> {
-            PreparedStatement ps = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
+            PreparedStatement ps = connection.prepareStatement(sql,  new String[] {"doctor_id"});
             ps.setString(1, doctor.getFirstName());
             ps.setString(2, doctor.getLastName());
             ps.setString(3, doctor.getSpecialization());

@@ -7,9 +7,9 @@ import java.util.List;
 
 import java.util.stream.Collectors;
 
+import com.hospital.exception.ResourceNotFoundException;
 import org.springframework.stereotype.Service;
 
-import com.hospital.exception.PatientNotFoundException;
 import com.hospital.model.Patient;
 import com.hospital.model.dto.PatientInput;
 import com.hospital.model.dto.PatientOutput;
@@ -41,13 +41,13 @@ public class PatientService {
     public PatientOutput updatePatient(int id, PatientInput input) {
   Patient patient = patientRepo.getPatient(id);
 if (patient == null) {
-    throw new PatientNotFoundException("Patient not found with id " + id);
+    throw new ResourceNotFoundException("Patient not found with id " + id);
 }
 mapToModel(input,patient);
 
         boolean success = patientRepo.updatePatient(patient);
         if (!success) {
-            throw new PatientNotFoundException("Patient not found with id " + id);
+            throw new ResourceNotFoundException("Patient not found with id " + id);
         }
         return mapToResponse(patient);
     }
@@ -55,7 +55,7 @@ mapToModel(input,patient);
     public int deletePatient(int id) {
         boolean success = patientRepo.deleteById(id);
         if (!success) {
-            throw new PatientNotFoundException("Patient not found with id " + id);
+            throw new ResourceNotFoundException("Patient not found with id " + id);
         }
         return id;
     }
@@ -63,7 +63,7 @@ mapToModel(input,patient);
     public PatientOutput getPatientById(int id) {
         Patient patient = patientRepo.getPatient(id);
         if (patient == null)
-            throw new PatientNotFoundException("Patient not found with id " + id);
+            throw new ResourceNotFoundException("Patient not found with id " + id);
         return mapToResponse(patient);
     }
 

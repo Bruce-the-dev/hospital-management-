@@ -23,7 +23,7 @@ public class AppointmentRepo {
 
     private final JdbcTemplate jdbcTemplate;
 
-    public boolean addAppointment(Appointment appointment) {
+    public Appointment addAppointment(Appointment appointment) {
         KeyHolder keyHolder = new GeneratedKeyHolder();
         String sql = """
                     INSERT INTO appointment (patient_id, doctor_id, appointment_date, status)
@@ -42,9 +42,9 @@ public class AppointmentRepo {
 
         if (rowsAffected > 0) {
             appointment.setAppointmentId(keyHolder.getKey().intValue());
-            return true;
+            return appointment;
         }
-        return false;
+        return null;
     }
 
     public Appointment getAppointmentById(int id) {
@@ -109,7 +109,7 @@ public class AppointmentRepo {
                 rs.getTimestamp("appointment_date").toLocalDateTime(),
                 Status.valueOf(rs.getString("status")),
                 rs.getString("doctor_first_name") + " " +
-                        rs.getString("doctor_last_name")));
+                        rs.getString("doctor_last_name")),patientId);
 
     }
 

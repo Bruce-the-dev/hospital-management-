@@ -1,0 +1,16 @@
+type Department {
+    departmentId: ID!
+    name: String!
+    location: String!
+}
+
+extend type Query {
+    allDepartments: [Department!]!
+    DepartmentById(id: ID!): Department!
+}
+
+extend type Mutation {
+    createDepartment (name: String!, location: String!): Department
+    updateDepartment (id: ID!,  name: String!, location: String!): Department
+    deleteDepartment (id: ID!): Boolean!
+}

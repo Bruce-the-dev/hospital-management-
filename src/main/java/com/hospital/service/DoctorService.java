@@ -8,6 +8,7 @@ import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Service;
 
+import com.hospital.exception.ResourceNotFoundException;
 import com.hospital.model.Department;
 import com.hospital.model.Doctor;
 import com.hospital.repository.DepartmentRepo;
@@ -23,14 +24,16 @@ public class DoctorService {
     private final Map<Integer, Doctor> doctorCache; // In-memory cache
     private final DepartmentRepo dptDao;
 
-    public void addDoctor(Doctor doctor) {
+    public Doctor addDoctor(Doctor doctor) {
         Department exist = dptDao.getDepartmentById(doctor.getDepartmentId());
         if (exist != null) {
             boolean success = doctorDAO.addDoctor(doctor);
             if (success) {
                 doctorCache.put(doctor.getDoctorId(), doctor); // update cache
             }
+            return doctor;
         }
+        return null;
     }
 
     public Doctor getDoctorById(int id) {
@@ -52,18 +55,24 @@ public class DoctorService {
         return allDoctors;
     }
 
-    public void updateDoctor(Doctor doctor) {
+    public int updateDoctor(Doctor doctor) {
+if(doctorDAO.getDoctorById(doctor.getDoctorId())==null){
+    throw new ResourceNotFoundException("No Doctor found with that id: "+doctor.getDoctorId());
+}
         boolean success = doctorDAO.updateDoctor(doctor);
         if (success) {
             doctorCache.put(doctor.getDoctorId(), doctor); // update cache
-        }
+        return doctor.getDoctorId();}
+        return 0;
     }
 
-    public void deleteDoctor(int id) {
+    public int deleteDoctor(int id) {
         boolean success = doctorDAO.deleteDoctor(id);
         if (success) {
             doctorCache.remove(id); // invalidate cache
+        return id;
         }
+        return 0;
     }
 
     public List<Doctor> searchByLastName(String lastName) {

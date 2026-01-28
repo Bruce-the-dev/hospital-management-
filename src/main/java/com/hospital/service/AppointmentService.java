@@ -5,6 +5,7 @@ import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Service;
 
+import com.hospital.exception.ResourceNotFoundException;
 import com.hospital.model.Appointment;
 import com.hospital.model.Status;
 import com.hospital.model.dto.AppointmentReport;
@@ -16,26 +17,38 @@ import lombok.AllArgsConstructor;
 @Service
 @AllArgsConstructor
 public class AppointmentService {
+
     private final AppointmentRepo appointmentDAO;
     private final Map<Integer, Appointment> appointmentCache;
 
-    public void addAppointment(Appointment appointment) {
-        boolean success = appointmentDAO.addAppointment(appointment);
-        if (success) {
-            appointmentCache.put(appointment.getAppointmentId(), appointment);
+    // ADD
+    public Appointment addAppointment(Appointment appointment) {
+        Appointment success = appointmentDAO.addAppointment(appointment);
+        if (success != null) {
+            appointmentCache.put(success.getAppointmentId(), success);
+            return success;
         }
+        throw new RuntimeException("Couldn't create the appointment");
     }
 
+    // GET BY ID
     public Appointment getAppointmentById(int id) {
         if (appointmentCache.containsKey(id)) {
             return appointmentCache.get(id);
         }
+
         Appointment a = appointmentDAO.getAppointmentById(id);
-        if (a != null)
-            appointmentCache.put(a.getAppointmentId(), a);
+        if (a == null) {
+            throw new ResourceNotFoundException(
+                    "Appointment not found with id " + id
+            );
+        }
+
+        appointmentCache.put(a.getAppointmentId(), a);
         return a;
     }
 
+    // GET ALL
     public List<Appointment> getAllAppointments() {
         appointmentCache.clear();
         List<Appointment> all = appointmentDAO.getAllAppointments();
@@ -45,53 +58,64 @@ public class AppointmentService {
         return all;
     }
 
+    // UPDATE
     public void updateAppointment(Appointment appointment) {
         boolean success = appointmentDAO.updateAppointment(appointment);
-        if (success) {
-            appointmentCache.put(appointment.getAppointmentId(), appointment);
+        if (!success) {
+            throw new ResourceNotFoundException(
+                    "Appointment not found with id " + appointment.getAppointmentId()
+            );
         }
+        appointmentCache.put(appointment.getAppointmentId(), appointment);
     }
 
+    // DELETE
     public void deleteAppointment(int id) {
         boolean success = appointmentDAO.deleteAppointment(id);
-        if (success) {
-            appointmentCache.remove(id);
+        if (!success) {
+            throw new ResourceNotFoundException(
+                    "Appointment not found with id " + id
+            );
         }
+        appointmentCache.remove(id);
     }
 
-    // Appointments for a patient (with doctor name)
+    // BY PATIENT
     public List<AppointmentReport> getAppointmentsByPatient(int patientId) {
         return appointmentDAO.getAppointmentsByPatient(patientId);
     }
 
-    // Appointments for a doctor (with patient name)
+    // BY DOCTOR
     public List<AppointmentReport> getAppointmentsByDoctor(int doctorId) {
         return appointmentDAO.getAppointmentsByDoctor(doctorId);
     }
 
-    // Full appointment report (patient + doctor + department)
+    // FULL REPORT
     public List<FullAppointmentReport> getFullAppointmentReport() {
         return appointmentDAO.getFullAppointmentReport();
     }
 
+    // FILTER BY STATUS
     public List<Appointment> searchByStatus(Status status) {
         return getAllAppointments().stream()
                 .filter(a -> a.getStatus().equals(status))
                 .collect(Collectors.toList());
     }
 
+    // SORT BY DATE
     public List<Appointment> sortByDate() {
         List<Appointment> list = new ArrayList<>(getAllAppointments());
         list.sort(Comparator.comparing(Appointment::getAppointmentDate));
         return list;
     }
 
+    // WITHOUT PRESCRIPTION
     public List<FullAppointmentReport> getAppointmentsWithoutPrescription() {
         return appointmentDAO.getAppointmentsWithoutPrescription();
     }
 
+    // CACHE
     public void clearCache() {
         appointmentCache.clear();
     }
-
 }

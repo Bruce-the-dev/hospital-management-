@@ -1,7 +1,6 @@
 package com.hospital.repository;
 
 import java.sql.PreparedStatement;
-import java.sql.Statement;
 import java.util.List;
 
 import org.springframework.dao.EmptyResultDataAccessException;
@@ -21,13 +20,13 @@ public class DepartmentRepo {
 
     private final JdbcTemplate jdbcTemplate;
 
-    public boolean addDepartment(Department d) {
+    public Department addDepartment(Department d) {
         KeyHolder keyHolder = new GeneratedKeyHolder();
         String sql = "INSERT INTO Department(name,location) VALUES (?,?)";
 
         int rowsAffected = jdbcTemplate.update(connection -> {
 
-            PreparedStatement ps = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
+            PreparedStatement ps = connection.prepareStatement(sql,  new String[] {"department_id"});
             ps.setString(1, d.getName());
             ps.setString(2, d.getLocation());
 
@@ -36,10 +35,10 @@ public class DepartmentRepo {
 
         if (rowsAffected > 0) {
             d.setDepartmentId(keyHolder.getKey().intValue());
-            return true;
+            return d;
         }
 
-        return false;
+        return null;
     }
 
     public boolean deleteDepartment(int id) {

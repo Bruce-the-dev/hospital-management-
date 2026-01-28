@@ -1,0 +1,41 @@
+input MedicationInput {
+    medicationId: Int!
+    dosage: String!
+}
+
+input PrescriptionInput {
+    appointmentId: Int!
+    medications: [MedicationInput!]!
+}
+
+type Prescription {
+    prescriptionId: Int!
+    appointmentId: Int!
+    issuedDate: String
+}
+
+type PrescriptionReportDTO {
+    prescriptionId: Int!
+    appointmentId: Int!
+    patientName: String
+    doctorName: String
+    medicationName: String!
+}
+
+#type MedicationReport {
+#    medicationId: Int!
+#    medicationName: String
+#    dosage: String!
+#}
+
+extend type Query {
+    prescriptionById(id: Int!): Prescription
+    allPrescriptionReports: [PrescriptionReportDTO!]!
+    prescriptionsByPatient(patientId: Int!): [PrescriptionReportDTO!]!
+    prescriptionsByDoctor(doctorId: Int!): [PrescriptionReportDTO!]!
+}
+
+extend type Mutation {
+    addPrescription(input: PrescriptionInput!): Prescription!
+    deletePrescription(id: Int!): Boolean!
+}

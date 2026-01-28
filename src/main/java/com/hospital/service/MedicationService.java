@@ -1,7 +1,6 @@
 package com.hospital.service;
 
 import java.util.List;
-import java.util.Map;
 
 import org.springframework.stereotype.Service;
 
@@ -15,13 +14,14 @@ import lombok.RequiredArgsConstructor;
 public class MedicationService {
 
     private final MedicationRepo medicationDAO;
-    private Map<Integer, Medication> medsCache;
 
-    public void addMedication(String name, String description) {
+
+    public Medication addMedication(String name, String description) {
+
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Medication name is required");
         }
-        medicationDAO.addMedication(new Medication(0, name.trim(), description));
+        return medicationDAO.addMedication(new Medication(0, name.trim(), description));
     }
 
     public List<Medication> getAllMedications() {
@@ -32,17 +32,14 @@ public class MedicationService {
         return medicationDAO.getMedicationById(id);
     }
 
-    public void deleteMedication(int medicationId) {
+    public int deleteMedication(int medicationId) {
         boolean success = medicationDAO.deleteMedication(medicationId);
-        if (success) {
-            medsCache.remove(medicationId); // invalidate cache
-        }
+return success? medicationId :-1;
     }
 
-    public void updateMedication(Medication selected) {
+    public Medication updateMedication(Medication selected) {
         boolean success = medicationDAO.updateMedication(selected);
-        if (success) {
-            medsCache.put(selected.getMedicationId(), selected); // update cache
-        }
+
+        return success? selected: null;
     }
 }

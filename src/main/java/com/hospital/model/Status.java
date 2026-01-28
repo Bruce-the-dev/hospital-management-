@@ -1,7 +1,7 @@
 package com.hospital.model;
 
 public enum Status {
-Scheduled,
-Completed,
-Cancelled,
+    PENDING,
+    COMPLETED,
+    CANCELLED
 }

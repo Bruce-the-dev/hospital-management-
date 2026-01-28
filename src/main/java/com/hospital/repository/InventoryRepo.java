@@ -17,14 +17,14 @@ import lombok.RequiredArgsConstructor;
 public class InventoryRepo {
     private final JdbcTemplate jdbcTemplate;
 
-    public void addInventory(Inventory inventory) {
+    public int addInventory(Inventory inventory) {
         String sql = "INSERT INTO inventory (medication_id, quantity, last_updated) VALUES (?, ?, ?)";
 
         System.out.println(inventory.getMedicationId() + " " + inventory.getQuantity());
-        jdbcTemplate.update(sql, inventory.getMedicationId(),
+       int rowsAffected= jdbcTemplate.update(sql, inventory.getMedicationId(),
                 inventory.getQuantity(),
                 Timestamp.valueOf(inventory.getLastUpdated()));
-
+return rowsAffected;
     }
 
     // Get current stock of a medication
@@ -36,15 +36,19 @@ public class InventoryRepo {
         return quantity != null ? quantity : 0;
     }
 
-    public void updateStock(int medicationId, int quantity) {
+    public Inventory updateStock(int medicationId, int quantity) {
         String sql = "UPDATE inventory SET quantity = ?, last_updated = ? WHERE medication_id = ?";
 
-        jdbcTemplate.update(sql,
+      int rowsAffected=  jdbcTemplate.update(sql,
 
                 quantity,
                 Timestamp.valueOf(LocalDateTime.now()),
                 medicationId);
-
+      Inventory inventory = new Inventory(medicationId,quantity,LocalDateTime.now());
+if (rowsAffected>0){
+    return inventory;
+}
+return  null;
     }
 
     // Reduce stock safely (used when prescription is created)

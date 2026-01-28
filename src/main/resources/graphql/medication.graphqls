@@ -1,0 +1,20 @@
+type Medication {
+  medicationId: ID!
+  name: String!
+  description: String!
+}
+
+input medicationType{
+    name: String!
+    description: String!
+}
+extend type Query {
+  allMedications: [Medication!]!
+  medicationById(id: ID!): Medication!
+}
+
+extend type Mutation {
+  createMedication(meds: medicationType!): Medication
+  updateMedication(id: ID!, name: String!, description: String!): Medication
+  deleteMedication(id: ID!): Boolean!
+}

@@ -67,7 +67,7 @@ public class PatientController {
     public ResponseEntity<PatientOutput> getPatientById(@PathVariable int id) {
         PatientOutput output = patientService.getPatientById(id);
         if (output == null) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
         return ResponseEntity.ok(output);
 
