@@ -1,0 +1,53 @@
+type Appointment {
+    appointmentId: Int!
+    appointmentDate: String!
+    status: Status!
+}
+
+type AppointmentReport {
+    appointmentId: Int!
+    appointmentDate: String!
+    name: String!
+}
+
+type FullAppointmentReport {
+    appointmentId: Int!
+    appointmentDate: String!
+    patientName: String!
+    doctorName: String!
+    departmentName: String!
+}
+
+enum Status {
+    SCHEDULED
+    COMPLETED
+    CANCELLED
+}
+
+type Query {
+    appointmentById(id: Int!): Appointment
+    allAppointments: [Appointment!]!
+
+    appointmentsByPatient(patientId: Int!): [AppointmentReport!]!
+    appointmentsByDoctor(doctorId: Int!): [AppointmentReport!]!
+
+    fullAppointmentReport: [FullAppointmentReport!]!
+    appointmentsWithoutPrescription: [FullAppointmentReport!]!
+
+    appointmentsByStatus(status: Status!): [Appointment!]!
+}
+
+type Mutation {
+    addAppointment(
+        appointmentDate: String!
+        status: Status!
+    ): Appointment!
+
+    updateAppointment(
+        id: Int!
+        appointmentDate: String!
+        status: Status!
+    ): Boolean!
+
+    deleteAppointment(id: Int!): Boolean!
+}
