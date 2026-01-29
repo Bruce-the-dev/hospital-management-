@@ -171,10 +171,10 @@ public class PrescriptionRepo {
 
     }
 
-    public void deletePrescription(int prescriptionId) {
+    public int deletePrescription(int prescriptionId) {
         String sql = "DELETE FROM prescription WHERE prescription_id = ?";
-        jdbcTemplate.update(sql, prescriptionId);
-
+        int rowsAffected= jdbcTemplate.update(sql, prescriptionId);
+return rowsAffected;
     }
     // Update prescription details (e.g., issuedDate or appointmentId)
     public int updatePrescription(Prescription prescription) {

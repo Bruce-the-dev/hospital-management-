@@ -1,9 +1,7 @@
 package com.hospital.controller;
 
-import com.hospital.model.Doctor;
 import com.hospital.model.Inventory;
 import com.hospital.model.dto.InventoryView;
-import com.hospital.service.DoctorService;
 import com.hospital.service.InventoryService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;

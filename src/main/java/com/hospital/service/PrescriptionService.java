@@ -85,8 +85,8 @@ public class PrescriptionService {
     }
 
     public void deletePrescription(int id) {
-        Prescription existing = prescriptionDAO.getByAppointmentId(id);
-        if (existing == null) {
+        int existing = prescriptionDAO.deletePrescription(id);
+        if (existing <=0) {
             throw new ResourceNotFoundException("Prescription with ID " + id + " not found");
         }
 

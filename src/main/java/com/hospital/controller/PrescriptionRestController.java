@@ -7,7 +7,6 @@ import com.hospital.model.dto.PrescriptionReportDTO;
 import com.hospital.service.PrescriptionService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
