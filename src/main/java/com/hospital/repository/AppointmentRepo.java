@@ -10,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 
 import java.sql.*;
 import java.util.List;
+import java.util.Objects;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
@@ -41,7 +42,7 @@ public class AppointmentRepo {
         }, keyHolder);
 
         if (rowsAffected > 0) {
-            appointment.setAppointmentId(keyHolder.getKey().intValue());
+            appointment.setAppointmentId(Objects.requireNonNull(keyHolder.getKey()).intValue());
             return appointment;
         }
         return null;
@@ -73,10 +74,7 @@ public class AppointmentRepo {
                 Timestamp.valueOf(appointment.getAppointmentDate()),
                 appointment.getStatus(),
                 appointment.getAppointmentId());
-        if (rowsAffected > 0) {
-            return true;
-        }
-        return false;
+        return rowsAffected > 0;
 
     }
 
@@ -84,10 +82,7 @@ public class AppointmentRepo {
         String sql = "DELETE FROM appointment WHERE appointment_id = ?";
 
         int rowsAffected = jdbcTemplate.update(sql, id);
-        if (rowsAffected > 0) {
-            return true;
-        }
-        return false;
+        return rowsAffected > 0;
     }
 
     // 🔹 Appointments for a patient (with doctor name)
@@ -197,7 +192,7 @@ public class AppointmentRepo {
 
     }
 
-    private RowMapper<Appointment> mapAppointment = (rs, rowNum) -> {
+    private final RowMapper<Appointment> mapAppointment = (rs, rowNum) -> {
         Appointment a = new Appointment();
         a.setAppointmentId(rs.getInt("appointment_id"));
         a.setPatientId(rs.getInt("patient_id"));
@@ -207,7 +202,7 @@ public class AppointmentRepo {
         return a;
     };
 
-    private RowMapper<FullAppointmentReport> fMapper = (rs, rowNum) -> {
+    private final RowMapper<FullAppointmentReport> fMapper = (rs, rowNum) -> {
         // Create DTO using the constructor (you can pass nulls initially if needed)
         FullAppointmentReport f = new FullAppointmentReport(
                 rs.getTimestamp("appointment_date") != null ? rs.getTimestamp("appointment_date").toLocalDateTime()

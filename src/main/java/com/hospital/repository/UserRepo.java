@@ -9,7 +9,6 @@ import org.springframework.stereotype.Repository;
 
 import com.hospital.model.Role;
 import com.hospital.model.User;
-import com.hospital.model.dto.userInput;
 
 import lombok.RequiredArgsConstructor;
 
@@ -59,26 +58,31 @@ public class UserRepo {
     }
 
     // Update an existing user
-    public void updateUser(int userId, userInput user) {
+    public User updateUser(int userId, User user) {
         String sql = "UPDATE users SET username = ?, full_name = ?, role = ?::role_type " +
                 "WHERE user_id = ?";
 
-        jdbcTemplate.update(sql,
+        int rowsAffected= jdbcTemplate.update(sql,
                 user.getUserName(),
                 user.getFullName(),
                 user.getRole().toString(),
                 userId
         );
+        if (rowsAffected>0){
+            return user;
+        }
+        return null;
     }
 
-    public void updateUserPassword(int userId, userInput user) {
+    public int updateUserPassword(int userId, String newPassword) {
         String sql = "UPDATE users SET password = ? " +
                 "WHERE user_id = ?";
 
-        jdbcTemplate.update(sql,
-                user.getPassword(),
+        int rowsAffected= jdbcTemplate.update(sql,
+                newPassword,
                 userId
         );
+        return Math.max(rowsAffected, 0);
     }
 
     // Soft delete user (deactivate)

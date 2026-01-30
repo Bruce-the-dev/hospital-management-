@@ -30,18 +30,34 @@ public class UserService {
     }
 
     // Authenticate user (Login)
-    public boolean authenticateUser(String username, String password) {
+    public String authenticateUser(String username, String password) {
     
         User user = userRepo.getUserByUsername(username);
 
-        return user != null && passwordEncoder.matches(password, user.getPassword()); // User authenticated
-// Authentication failed
+        if(user != null && passwordEncoder.matches(password, user.getPassword())){
+            return "User successfully authenticated";
+        } // User authenticated
+
+return "User not found"; //user not authenticated
     }
 
     // Update user details
-    public void updateUser(int userId, userInput input) {
-        userRepo.updateUser(userId,input);
+    public User updateUser(int userId, userInput input) {
+        User user=userRepo.updateUser(userId,mapToUser(input));
+        if(user==null) {
+            throw new ResourceNotFoundException("User not Updated");
+        }
+        return user;
     }
+    // Update user Password
+    public int updatePassword(int userId,String newPassword) {
+        String hashedPassword = passwordEncoder.encode(newPassword);
+
+        int output= userRepo.updateUserPassword(userId,hashedPassword);
+        if (output > 0) {
+            return output;
+        }
+        throw new ResourceNotFoundException("Password not updated");}
 
     public void deleteUser(int userId) {
         userRepo.deleteUser(userId);

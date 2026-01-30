@@ -84,7 +84,7 @@ public class PrescriptionService {
         return prescriptionCache.get(-doctorId);
     }
 
-    public void deletePrescription(int id) {
+    public boolean deletePrescription(int id) {
         int existing = prescriptionDAO.deletePrescription(id);
         if (existing <=0) {
             throw new ResourceNotFoundException("Prescription with ID " + id + " not found");
@@ -103,6 +103,7 @@ public class PrescriptionService {
         // Invalidate cache
         prescriptionCache.remove(id);
         prescriptionCache.remove(0);
+        return true;
     }
 
     public void invalidateCache() {

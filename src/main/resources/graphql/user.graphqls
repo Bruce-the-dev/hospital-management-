@@ -1,0 +1,28 @@
+type User {
+    userId: Int
+    fullName: String
+    userName: String
+    role: String
+}
+
+input UserInput {
+    userName: String
+    fullName: String
+    password: String
+    role: String
+}
+input UserOutput{
+    userName: String!
+    password: String!
+}
+
+extend type Query {
+    login(user: UserOutput!): String
+}
+
+extend type Mutation {
+    registerUser(input: UserInput!): User
+    updateUser(userId: Int!, input: UserInput!): User
+    changePassword(userId: Int!, newPassword: String!): String
+    deleteUser(userId: Int!): Boolean
+}
