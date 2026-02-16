@@ -5,7 +5,6 @@ import com.hospital.exception.ResourceNotFoundException;
 import com.hospital.model.Prescription;
 import com.hospital.model.PrescriptionMedication;
 import com.hospital.model.dto.PrescriptionReportDTO;
-import com.hospital.repository.MedicationRepo;
 import com.hospital.repository.PrescriptionMedicationRepo;
 import com.hospital.repository.PrescriptionRepo;
 import org.springframework.stereotype.Service;
@@ -19,7 +18,6 @@ public class PrescriptionService {
 
     private final PrescriptionRepo prescriptionDAO;
     private final PrescriptionMedicationRepo prescriptionMedicationDAO;
-    private final MedicationRepo medicationDAO;
     private final InventoryService inventoryService;
 
     private final Map<Integer, List<PrescriptionReportDTO>> prescriptionCache = new HashMap<>();

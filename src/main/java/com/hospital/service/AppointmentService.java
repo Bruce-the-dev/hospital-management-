@@ -91,8 +91,8 @@ public class AppointmentService {
     }
 
     // FULL REPORT
-    public List<FullAppointmentReport> getFullAppointmentReport() {
-        return appointmentDAO.getFullAppointmentReport();
+    public List<FullAppointmentReport> getFullAppointmentReport(int page, int pageSize) {
+        return appointmentDAO.getFullAppointmentReport(page, pageSize);
     }
 
     // FILTER BY STATUS

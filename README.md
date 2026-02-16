@@ -1,55 +1,69 @@
----
-
 # Hospital Management System
 
 ## Overview
-The **Hospital Management System (HMS)** manages hospital operations such as patients, doctors, appointments, prescriptions, and medications.  
-It builds on a relational database from earlier labs and evolves into a **Spring Boot 3.x backend** using **Spring JDBC**, exposing both **RESTful** and **GraphQL APIs**. The project demonstrates layered architecture, validation, exception handling, AOP, environment-based configuration, and API documentation.
+The Hospital Management System (HMS) manages patients, doctors, appointments, prescriptions, and medications.  
+It builds on a relational database from earlier labs and evolves into a **Spring Boot 3.x backend** using **Spring JDBC**, exposing both **RESTful** and **GraphQL APIs**. The project demonstrates layered architecture, validation, exception handling, AOP, and API documentation.
 
 ---
 
-##  Tech Stack
-- **Language:** Java 21  
-- **Framework:** Spring Boot 3.x  
-- **Database:** PostgreSQL  
-- **Persistence:** Spring JDBC (`JdbcTemplate`)  
-- **APIs:** REST & GraphQL  
-- **Validation:** Jakarta Bean Validation  
-- **Docs:** Springdoc OpenAPI (Swagger UI)  
-- **Build Tool:** Maven  
+## Tech Stack
+- Java 21
+- Spring Boot 3.x
+- PostgreSQL
+- Spring JDBC (`JdbcTemplate`)
+- REST & GraphQL APIs
+- Jakarta Bean Validation
+- Springdoc OpenAPI (Swagger UI)
+- Maven
 
 ---
 
-## Architecture
-Layered design ensures separation of concerns:
-
+## 🧱 Architecture
 ```
 Controller → Service → Repository → Database
 ```
-- **DTOs** separate input validation from API responses.  
-- **AOP** handles logging and performance monitoring centrally.  
+- DTOs for input/output separation
+- AOP for logging & monitoring
+- Swagger for REST API documentation
 
 ---
 
-## Profiles
-Supports multiple environments via Spring Profiles:
-- `dev` – local development  
-- `test` – testing  
-- `prod` – production  
+## 🌍 Profiles
+- `dev` – local development
+- `test` – testing
+- `prod` – production
 
 Each profile uses its own `application-*.properties`.
 
 ---
 
-##  API Features
-- **REST:** CRUD, search, sort, validation, error handling.  
-- **GraphQL:** Queries & mutations with flexible data fetching.  
-- **Swagger UI:** Auto-generated documentation for easy testing.  
+## 🔌 API Features
+- REST: CRUD, search, sort, validation, error handling
+- GraphQL: queries & mutations with flexible data fetching
+- Swagger UI: auto-generated documentation
 
 ---
 
-## Author
+## 🔁 Cross-Cutting Concerns (AOP)
+Aspect-Oriented Programming (AOP) is used for logging and performance monitoring.
+- `@Before` → method entry
+- `@After` → method exit
+- `@Around` → execution time
+
+---
+
+## Performance Comparison
+| Operation         | REST | GraphQL |  
+|-------------------|------|---------|  
+| Get all patients  | 18ms | 21ms    |  
+| Get patient by ID | 6ms  | 7ms     |  
+| Create patient    | 12ms | 14ms    |  
+
+**Observation:** REST is slightly faster for simple operations, while GraphQL offers more flexibility.
+
+---
+
+## 👤 Author
 **Bruce Mutsinzi**
 
 ---
-

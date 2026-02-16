@@ -3,6 +3,7 @@ package com.hospital.controller;
 import com.hospital.model.User;
 import com.hospital.model.dto.UserLogin;
 import com.hospital.model.dto.userInput;
+import com.hospital.model.dto.userUpdate;
 import com.hospital.service.UserService;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -68,9 +69,9 @@ public class UserController {
             @Parameter(description = "ID of the user to update", example = "1")
             @PathVariable int userId,
 
-            @RequestBody userInput userInput) {
+            @RequestBody userUpdate update) {
 
-        User user = userService.updateUser(userId, userInput);
+        User user = userService.updateUser(userId, update);
         return ResponseEntity.ok(user);
     }
 

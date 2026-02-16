@@ -23,7 +23,6 @@ enum Status {
     COMPLETED
     CANCELLED
 }
-
 extend type Query {
     appointmentById(id: Int!): Appointment
     allAppointments: [Appointment!]!
@@ -31,7 +30,7 @@ extend type Query {
     appointmentsByPatient(patientId: Int!): [AppointmentReport!]!
     appointmentsByDoctor(doctorId: Int!): [AppointmentReport!]!
 
-    fullAppointmentReport: [FullAppointmentReport!]!
+    fullAppointmentReport(   page: Int! pageSize: Int! ): [FullAppointmentReport!]!
     appointmentsWithoutPrescription: [FullAppointmentReport!]!
 
     appointmentsByStatus(status: Status!): [Appointment!]!

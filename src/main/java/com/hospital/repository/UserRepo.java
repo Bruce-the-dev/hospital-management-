@@ -1,7 +1,9 @@
 package com.hospital.repository;
 
+import com.hospital.model.dto.userUpdate;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -14,6 +16,8 @@ import lombok.RequiredArgsConstructor;
 
 import java.sql.PreparedStatement;
 import java.sql.Timestamp;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 
 @Repository
@@ -58,23 +62,45 @@ public class UserRepo {
     }
 
     // Update an existing user
-    public User updateUser(int userId, User user) {
-        String sql = "UPDATE users SET username = ?, full_name = ?, role = ?::role_type " +
-                "WHERE user_id = ?";
+    public User updateUser(int userId, userUpdate user) {
+        StringBuilder sql = new StringBuilder("UPDATE users SET ");
+        List<Object> params = new ArrayList<>();
 
-        int rowsAffected= jdbcTemplate.update(sql,
-                user.getUserName(),
-                user.getFullName(),
-                user.getRole().toString(),
-                userId
-        );
-        if (rowsAffected>0){
-            return user;
+        if (user.getUserName() != null) {
+            sql.append("username = ?, ");
+            params.add(user.getUserName());
         }
-        return null;
-    }
 
-    public int updateUserPassword(int userId, String newPassword) {
+        if (user.getFullName() != null) {
+            sql.append("full_name = ?, ");
+            params.add(user.getFullName());
+        }
+
+        if (user.getRole() != null) {
+            sql.append("role = ?::role_type, ");
+            params.add(user.getRole().toString());
+        }
+
+        // Nothing to update
+        if (params.isEmpty()) {
+            throw new IllegalArgumentException("No fields provided for update");
+        }
+
+        sql.setLength(sql.length() - 2);
+
+        sql.append(" WHERE user_id = ? ");
+        params.add(userId);
+
+        sql.append(" RETURNING user_id, username, full_name, role");
+
+        return jdbcTemplate.queryForObject(
+                sql.toString(),
+                userRowMapper,
+                params.toArray()
+        );
+    }
+    public int updateUserPassword(int userId,String newPassword) {
+
         String sql = "UPDATE users SET password = ? " +
                 "WHERE user_id = ?";
 
@@ -120,4 +146,12 @@ public class UserRepo {
         return user != null && passwordEncoder.matches(password, user.getPassword());  // Authentication success
 // Authentication failure
     }
+    private final RowMapper<User> userRowMapper = (rs, rowNum) -> {
+        User user = new User();
+        user.setUserId(rs.getInt("user_id"));
+        user.setUserName(rs.getString("username"));
+        user.setFullName(rs.getString("full_name"));
+        user.setRole(Role.valueOf(rs.getString("role")));
+        return user;
+    };
 }

@@ -85,7 +85,7 @@ public class AppointmentRepo {
         return rowsAffected > 0;
     }
 
-    // 🔹 Appointments for a patient (with doctor name)
+    // Appointments for a patient (with doctor name)
     public List<AppointmentReport> getAppointmentsByPatient(int patientId) {
 
         String sql = """
@@ -108,7 +108,7 @@ public class AppointmentRepo {
 
     }
 
-    // 🔹 Appointments for a doctor (with patient name)
+    //  Appointments for a doctor (with patient name)
     public List<AppointmentReport> getAppointmentsByDoctor(int doctorId) {
 
         String sql = """
@@ -132,8 +132,8 @@ public class AppointmentRepo {
 
     }
 
-    // 🔹 Full appointment report (patient + doctor + department)
-    public List<FullAppointmentReport> getFullAppointmentReport() {
+    // Full appointment report (patient + doctor + department)
+    public List<FullAppointmentReport> getFullAppointmentReport(int page, int pageSize) {
 
         String sql = """
                     SELECT a.appointment_id,
@@ -148,8 +148,11 @@ public class AppointmentRepo {
                     JOIN patient p ON a.patient_id = p.patient_id
                     JOIN doctor d ON a.doctor_id = d.doctor_id
                     JOIN department dept ON d.department_id = dept.department_id
+                    ORDER BY a.appointment_date DESC
+                    LIMIT ? OFFSET ?
                 """;
 
+        int offset = page * pageSize;
         return jdbcTemplate.query(sql, (rs, rowNum) -> {
             FullAppointmentReport report = new FullAppointmentReport(
                     rs.getTimestamp("appointment_date").toLocalDateTime(),
@@ -160,7 +163,8 @@ public class AppointmentRepo {
 
             report.setAppointmentId(rs.getInt("appointment_id"));
             return report;
-        });
+        }, pageSize,offset);
+
 
     }
 

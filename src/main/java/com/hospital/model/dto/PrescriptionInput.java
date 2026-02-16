@@ -24,9 +24,7 @@ public class PrescriptionInput {
     private Integer appointmentId;
 
     @Schema(
-            description = "List of medications included in the prescription",
-            required = true
-    )
+            description = "List of medications included in the prescription")
     @NotEmpty(message = "Medications list cannot be empty")
     private List<@NotNull MedicationInput> medications;
 

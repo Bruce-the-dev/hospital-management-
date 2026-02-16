@@ -43,8 +43,8 @@ public class AppointmentGraphQLController {
     }
 
     @QueryMapping
-    public List<FullAppointmentReport> fullAppointmentReport() {
-        return appointmentService.getFullAppointmentReport();
+    public List<FullAppointmentReport> fullAppointmentReport(@Argument int page, @Argument int pageSize) {
+        return appointmentService.getFullAppointmentReport(page, pageSize);
     }
 
     @QueryMapping

@@ -1,6 +1,7 @@
 package com.hospital.service;
 
 import com.hospital.exception.ResourceNotFoundException;
+import com.hospital.model.dto.userUpdate;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -42,17 +43,16 @@ return "User not found"; //user not authenticated
     }
 
     // Update user details
-    public User updateUser(int userId, userInput input) {
-        User user=userRepo.updateUser(userId,mapToUser(input));
+    public User updateUser(int userId, userUpdate update) {
+        User user=userRepo.updateUser(userId,update);
         if(user==null) {
             throw new ResourceNotFoundException("User not Updated");
         }
         return user;
     }
     // Update user Password
-    public int updatePassword(int userId,String newPassword) {
+    public int updatePassword(int userId, String newPassword) {
         String hashedPassword = passwordEncoder.encode(newPassword);
-
         int output= userRepo.updateUserPassword(userId,hashedPassword);
         if (output > 0) {
             return output;

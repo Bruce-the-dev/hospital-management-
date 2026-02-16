@@ -3,19 +3,21 @@ package com.hospital.graphql.controllers;
 import com.hospital.model.User;
 import com.hospital.model.dto.UserLogin;
 import com.hospital.model.dto.userInput;
+import com.hospital.model.dto.userUpdate;
 import com.hospital.service.UserService;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.graphql.data.method.annotation.Argument;
 import org.springframework.graphql.data.method.annotation.MutationMapping;
 import org.springframework.graphql.data.method.annotation.QueryMapping;
 import org.springframework.stereotype.Controller;
 
 @Controller
+@RequiredArgsConstructor
 public class UserGraphQLController {
 
-    @Autowired
-    private UserService userService;
+
+    private final UserService userService;
 
 
     @QueryMapping
@@ -35,9 +37,9 @@ public class UserGraphQLController {
     @MutationMapping
     public User updateUser(
             @Argument int userId,
-            @Argument("input") userInput input) {
+            @Argument("input") userUpdate update) {
 
-        return userService.updateUser(userId, input);
+        return userService.updateUser(userId, update);
     }
 
     @MutationMapping

@@ -111,9 +111,10 @@ public class AppointmentController {
 
     // FULL REPORT
     @GetMapping("/report/full")
-    public ResponseEntity<List<FullAppointmentReport>> getFullReport() {
+    public ResponseEntity<List<FullAppointmentReport>> getFullReport(   @RequestParam(defaultValue = "0") int page,
+                                                                        @RequestParam(defaultValue = "10") int size) {
         return ResponseEntity.ok(
-                appointmentService.getFullAppointmentReport()
+                appointmentService.getFullAppointmentReport(page,size)
         );
     }
 
